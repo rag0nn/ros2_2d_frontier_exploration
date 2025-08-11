@@ -1,0 +1,28 @@
+[0.678s] Invoking command in '/home/enes/Desktop/ene_ws/build/maze_pkg': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/enes/Desktop/ene_ws/build/maze_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/enes/Desktop/ene_ws/install/maze_pkg/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/enes/Desktop/ene_ws/build/maze_pkg/build --no-deps symlink_data
+[0.963s] running develop
+[1.150s] running egg_info
+[1.151s] creating maze_pkg.egg-info
+[1.176s] writing maze_pkg.egg-info/PKG-INFO
+[1.177s] writing dependency_links to maze_pkg.egg-info/dependency_links.txt
+[1.177s] writing requirements to maze_pkg.egg-info/requires.txt
+[1.177s] writing top-level names to maze_pkg.egg-info/top_level.txt
+[1.181s] writing manifest file 'maze_pkg.egg-info/SOURCES.txt'
+[1.228s] reading manifest file 'maze_pkg.egg-info/SOURCES.txt'
+[1.229s] writing manifest file 'maze_pkg.egg-info/SOURCES.txt'
+[1.255s] running build_ext
+[1.256s] Creating /home/enes/Desktop/ene_ws/install/maze_pkg/lib/python3.12/site-packages/maze-pkg.egg-link (link to .)
+[1.257s] 
+[1.257s] Installed /home/enes/Desktop/ene_ws/build/maze_pkg
+[1.257s] running symlink_data
+[1.258s] creating /home/enes/Desktop/ene_ws/install/maze_pkg/share/ament_index
+[1.258s] creating /home/enes/Desktop/ene_ws/install/maze_pkg/share/ament_index/resource_index
+[1.258s] creating /home/enes/Desktop/ene_ws/install/maze_pkg/share/ament_index/resource_index/packages
+[1.258s] symbolically linking /home/enes/Desktop/ene_ws/build/maze_pkg/resource/maze_pkg -> /home/enes/Desktop/ene_ws/install/maze_pkg/share/ament_index/resource_index/packages
+[1.258s] symbolically linking /home/enes/Desktop/ene_ws/build/maze_pkg/package.xml -> /home/enes/Desktop/ene_ws/install/maze_pkg/share/maze_pkg
+[1.259s] creating /home/enes/Desktop/ene_ws/install/maze_pkg/share/maze_pkg/launch
+[1.259s] symbolically linking /home/enes/Desktop/ene_ws/build/maze_pkg/launch/tb3_maze_world.launch.py -> /home/enes/Desktop/ene_ws/install/maze_pkg/share/maze_pkg/launch
+[1.259s] symbolically linking /home/enes/Desktop/ene_ws/build/maze_pkg/launch/maze_world.launch.py -> /home/enes/Desktop/ene_ws/install/maze_pkg/share/maze_pkg/launch
+[1.259s] creating /home/enes/Desktop/ene_ws/install/maze_pkg/share/maze_pkg/config
+[1.260s] symbolically linking /home/enes/Desktop/ene_ws/build/maze_pkg/config/maze_world.yaml -> /home/enes/Desktop/ene_ws/install/maze_pkg/share/maze_pkg/config
+[1.260s] symbolically linking /home/enes/Desktop/ene_ws/build/maze_pkg/config/tb3_maze_world.yaml -> /home/enes/Desktop/ene_ws/install/maze_pkg/share/maze_pkg/config
+[1.305s] Invoked command in '/home/enes/Desktop/ene_ws/build/maze_pkg' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/enes/Desktop/ene_ws/build/maze_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/enes/Desktop/ene_ws/install/maze_pkg/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/enes/Desktop/ene_ws/build/maze_pkg/build --no-deps symlink_data

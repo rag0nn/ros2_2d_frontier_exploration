@@ -1,0 +1,3 @@
+map_path: "/home/enes/Desktop/scripts/world_generation/outputs/generated_maze4_s0.3.sdf"
+spawn_x : [-2.0, 2.0]
+spawn_y : [-2.0, 2.0]

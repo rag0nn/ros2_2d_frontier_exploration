@@ -1,0 +1,2 @@
+[console_scripts]
+wall_fallower1 = maze_pkg.wall_fallow1:main

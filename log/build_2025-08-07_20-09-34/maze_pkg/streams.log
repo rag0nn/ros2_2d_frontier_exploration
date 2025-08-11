@@ -1,0 +1,17 @@
+[1.566s] Invoking command in '/home/enes/Desktop/ene_ws/build/maze_pkg': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/enes/Desktop/ene_ws/build/maze_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/enes/Desktop/ene_ws/install/maze_pkg/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/enes/Desktop/ene_ws/build/maze_pkg/build --no-deps symlink_data
+[2.140s] running develop
+[2.494s] running egg_info
+[2.533s] writing maze_pkg.egg-info/PKG-INFO
+[2.560s] writing dependency_links to maze_pkg.egg-info/dependency_links.txt
+[2.560s] writing entry points to maze_pkg.egg-info/entry_points.txt
+[2.560s] writing requirements to maze_pkg.egg-info/requires.txt
+[2.561s] writing top-level names to maze_pkg.egg-info/top_level.txt
+[2.603s] reading manifest file 'maze_pkg.egg-info/SOURCES.txt'
+[2.604s] writing manifest file 'maze_pkg.egg-info/SOURCES.txt'
+[2.645s] running build_ext
+[2.645s] Creating /home/enes/Desktop/ene_ws/install/maze_pkg/lib/python3.12/site-packages/maze-pkg.egg-link (link to .)
+[2.650s] Installing wall_fallower1 script to /home/enes/Desktop/ene_ws/install/maze_pkg/lib/maze_pkg
+[2.651s] 
+[2.651s] Installed /home/enes/Desktop/ene_ws/build/maze_pkg
+[2.651s] running symlink_data
+[2.818s] Invoked command in '/home/enes/Desktop/ene_ws/build/maze_pkg' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/enes/Desktop/ene_ws/build/maze_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/enes/Desktop/ene_ws/install/maze_pkg/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/enes/Desktop/ene_ws/build/maze_pkg/build --no-deps symlink_data

@@ -1,0 +1,18 @@
+[0.643s] Invoking command in '/home/enes/Desktop/ene_ws/build/maze_pkg': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/enes/Desktop/ene_ws/build/maze_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/enes/Desktop/ene_ws/install/maze_pkg/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/enes/Desktop/ene_ws/build/maze_pkg/build --no-deps symlink_data
+[0.902s] running develop
+[1.072s] running egg_info
+[1.088s] writing maze_pkg.egg-info/PKG-INFO
+[1.088s] writing dependency_links to maze_pkg.egg-info/dependency_links.txt
+[1.088s] writing entry points to maze_pkg.egg-info/entry_points.txt
+[1.088s] writing requirements to maze_pkg.egg-info/requires.txt
+[1.089s] writing top-level names to maze_pkg.egg-info/top_level.txt
+[1.123s] reading manifest file 'maze_pkg.egg-info/SOURCES.txt'
+[1.123s] writing manifest file 'maze_pkg.egg-info/SOURCES.txt'
+[1.140s] running build_ext
+[1.140s] Creating /home/enes/Desktop/ene_ws/install/maze_pkg/lib/python3.12/site-packages/maze-pkg.egg-link (link to .)
+[1.141s] Installing wall_fallower1 script to /home/enes/Desktop/ene_ws/install/maze_pkg/lib/maze_pkg
+[1.141s] 
+[1.141s] Installed /home/enes/Desktop/ene_ws/build/maze_pkg
+[1.141s] running symlink_data
+[1.141s] error: can't copy '/home/enes/Desktop/ene_ws/build/maze_pkg/launch/tb3_maze_wrd.launch.py': doesn't exist or not a regular file
+[1.167s] Invoked command in '/home/enes/Desktop/ene_ws/build/maze_pkg' returned '1': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/enes/Desktop/ene_ws/build/maze_pkg/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/enes/Desktop/ene_ws/install/maze_pkg/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/enes/Desktop/ene_ws/build/maze_pkg/build --no-deps symlink_data
