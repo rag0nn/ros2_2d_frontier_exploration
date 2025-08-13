@@ -102,9 +102,9 @@ class Controller:
     """
     Girdiye göre robotun nasıl tepki vermesi gerektiğini hesaplayan sınıf. Twist (İlerleme ve Rotasyon) şeklinde sonuç döndürür.
     """
-    
     def __init__(self):
-        pass
+        self.angular_smoothing = 0.15
+        self.linear_smoothing = 0.4
     
     def calculate(self, scan:LaserScan) -> TwistStamped:
         twist = TwistStamped()
@@ -118,21 +118,21 @@ class Controller:
         # Önde bir engel var mı ?
         if front_distance in TurningBoundaries.FrontSideRight.value:
             turn_degree = TurningBoundaries.FrontSideRight.value.get_turn_degree(front_distance)
-            twist.twist.angular.z = math.radians(turn_degree)
+            twist.twist.angular.z = self.angular_smoothing * math.radians(turn_degree)
             
             print(f"Obstacle Detected Turning: {turn_degree} degrees for {front_distance} front distance")
         else:
             
             if left_distance in TurningBoundaries.LeftSideRight.value:
                 turn_degree = TurningBoundaries.LeftSideRight.value.get_turn_degree(left_distance)
-                twist.twist.angular.z = math.radians(turn_degree)
-                twist.twist.linear.x = max(0.05,0.08 - abs(twist.twist.angular.z))
+                twist.twist.angular.z = self.angular_smoothing * math.radians(turn_degree)
+                twist.twist.linear.x = self.linear_smoothing * max(0.05,0.08 - abs(twist.twist.angular.z))
                 print(f"Left Obstacle is near, turning to right {turn_degree} for {left_distance} distance")
                 
             elif left_distance in TurningBoundaries.LeftSideLeft.value:
                 turn_degree = TurningBoundaries.LeftSideLeft.value.get_turn_degree(left_distance)
-                twist.twist.angular.z = math.radians(turn_degree)
-                twist.twist.linear.x = max(0.05,0.08 - abs(twist.twist.angular.z))
+                twist.twist.angular.z =  self.angular_smoothing * math.radians(turn_degree)
+                twist.twist.linear.x =  self.linear_smoothing * max(0.05,0.08 - abs(twist.twist.angular.z))
                 print(f"Left Obstacle is far, turning to left {turn_degree} for {left_distance} distance")
                 
             else:
@@ -150,8 +150,14 @@ class Controller:
                     
                 diff = fl_distance - fb_distance
                 turn_degree =TurningBoundaries.LeftSideAlignment.value.get_turn_degree(diff)
-                twist.twist.angular.z = math.radians(turn_degree)
-                twist.twist.linear.x = max(0.03,0.08 - abs(twist.twist.angular.z))
+                
+                if turn_degree > 5:
+                    twist.twist.angular.z = self.angular_smoothing * math.radians(turn_degree)
+                    twist.twist.linear.x = self.linear_smoothing * max(0.03,0.08 - abs(twist.twist.angular.z))
+                else:
+                    twist.twist.linear.x = 2 * max(0.03,0.08 - abs(twist.twist.angular.z))
+                    print("Moving Directly")
+                    
                 
                 print(f"Distance is safe. Distance: {left_distance} linearx: {twist.twist.linear.x}. Cross distance diff: {diff}. Turning {turn_degree} degree")
             

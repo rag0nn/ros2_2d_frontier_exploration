@@ -1,2 +1,5 @@
 [console_scripts]
+cartographer = maze_pkg.cartographer:main
+scan_listener = maze_pkg.lidar_scan_listener:main
+tf_base_link_listener = maze_pkg.tf_base_link_listener:main
 wall_fallower1 = maze_pkg.wall_fallow1:main
