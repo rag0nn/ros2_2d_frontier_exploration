@@ -1,7 +1,7 @@
 
-# wall_fallowing Projesi
+# maze_package Projesi
 
-`wall_fallowing` projesi, TurtleBot3 (TB3) robotu için özel labirent dünyalarında simülasyon çalıştırmayı ve robotun labirentte gezinmesini sağlamayı amaçlar. Proje ROS 2 ve Gazebo tabanlıdır.
+Bu proje TurtleBot3 (TB3) robotu için özel labirent dünyalarında simülasyon çalıştırmayı ve robotun labirentte gezinmesini sağlamayı amaçlar. Proje ROS 2 ve Gazebo tabanlıdır. Haritalama gibi diğer node'ları da içerir.
 
 ## Klasör Yapısı
 
@@ -25,13 +25,13 @@ pip install numpy opencv-python
 ### 2. Workspace Kurulumu
 ```bash
 cd ~/Desktop/ene_ws
-source /opt/ros/foxy/setup.bash
+source /opt/ros/jazzy/setup.bash
 colcon build
 source install/setup.bash
 ```
 
 ## Labirent Haritası Üretimi
-Bu proje doğrudan world_genration reposu ile entegredir.
+Bu proje doğrudan world_genration reposu ile entegre olarak çalıştırılabilir.
 
 ### Örnek Kullanım
 ```bash
@@ -54,5 +54,22 @@ Robotun sol taraftaki ve ön taraftaki duvarları hesaba katarak haritayı dola�
 ros2 run maze_pkg wall_fallower1
 ```
 
+## Lidar Kullanarak Haritalama Yapmak
+Robotun içerisindeki Lidar sensörünün gördüğü noktaların haritasını çıkartmak.
+```bash
+ros2 run maze_pkg cartographer
+```
+
 ## Konfigürasyon
 Harita parametreleri farklı launch şekiilerine göre `config/tb3_maze_world.yaml` ve `config/maze_world.yaml` dosyalarında ayarlanmalıdır.
+
+## Diğer Yardımcı Node'lar
+
+- `lidar_odom_listener.py` : Yayınlanan LıdarScan sınıfını bir kereliğine dinlerek bir .txt dosyasına kaydetmeye yarar.
+```bash
+ros2 run maze_pkg scan_listener
+```
+- `tf_baselink_listener.py` : Yayınlanan odom'dan base_link'e olan TF dönüşümlerini dinleyen node'dur.
+```bash
+ros2 run maze_pkg tf_base_link_listener`
+```
