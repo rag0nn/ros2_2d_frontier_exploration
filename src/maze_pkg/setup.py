@@ -23,9 +23,12 @@ setup(
     entry_points={
         'console_scripts': [
             "wall_fallower1 = maze_pkg.wall_fallow1:main",
-            "scan_listener = maze_pkg.lidar_scan_listener:main",
+            "wall_fallower2 = maze_pkg.wall_fallow2:main",
             "cartographer = maze_pkg.cartographer:main",
-            "tf_base_link_listener = maze_pkg.tf_base_link_listener:main"
+            "nav_pose_goal = maze_pkg.nav_pose_goal:main",
+            "nav_pose_initial = maze_pkg.nav_pose_initial_pub:main",
+            "nav_pose_path_compute = maze_pkg.nav_pose_path_compute:main",
+            "map_listener = maze_pkg.map_listener:main",
         ],
     },
 )

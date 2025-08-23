@@ -1,3 +1,10 @@
-map_path: "/home/enes/Desktop/scripts/world_generation/outputs/generated_maze5_s0.3.sdf"
-spawn_x : [-2.0, 2.0]
-spawn_y : [-2.0, 2.0]
+map_path: "/home/enes/Desktop/basics/world_generation/outputs/generated_maze7_s0.3.sdf"
+spawn_x : [0.0,0.0]
+spawn_y : [0.0,0.0]
+
+navigation:
+  initial_x: 0.0
+  initial_y: 0.0
+  goal_x: 2.0
+  goal_y: -2.0
+

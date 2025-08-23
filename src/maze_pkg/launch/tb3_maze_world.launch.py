@@ -76,6 +76,7 @@ def generate_launch_description():
         output='screen'
     )
 
+    print(f"Robot will spawn at {x_choise} {y_choise}")
     return LaunchDescription([
         DeclareLaunchArgument('use_sim_time', default_value='true'),
         start_maze_world,
