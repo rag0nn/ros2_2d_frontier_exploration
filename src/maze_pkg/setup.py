@@ -28,7 +28,11 @@ setup(
             "nav_pose_goal = maze_pkg.nav_pose_goal:main",
             "nav_pose_initial = maze_pkg.nav_pose_initial_pub:main",
             "nav_pose_path_compute = maze_pkg.nav_pose_path_compute:main",
-            "map_listener = maze_pkg.map_listener:main",
-        ],
+            "frontier_listener = maze_pkg.map_listener:main",
+            "clock_listener = maze_pkg.clock_listener:main",
+            "distance_calculator = maze_pkg.distance_calculator:main",
+            "explored_map_listener = maze_pkg.explored_map_listener:main",
+            "metric_calculator = maze_pkg.metric_calculator:main"
+            ]
     },
 )

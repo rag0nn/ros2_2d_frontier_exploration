@@ -1,1 +1,0 @@
-/home/enes/Desktop/ene_ws/build/maze_pkg/launch/tb3_maze_wrd.launch.py
