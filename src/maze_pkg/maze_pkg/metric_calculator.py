@@ -6,6 +6,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import cv2
 import message_filters
+import os
 
 from nav_msgs.msg import Odometry,OccupancyGrid
 from rosgraph_msgs.msg import Clock
@@ -20,7 +21,7 @@ SERVICE_TOPICS = ["save_metrics"]
 # input params
 MAP_GT_PNG_PATH = "/home/enes/Desktop/basics/world_generation/images/maze9.png"
 PIX2METER_SCALE = 1.2
-EXPLORE_PARAMS_YAML_PATH = "/home/enes/m-explore-ros2/explore/config/params_costmap.yaml"
+EXPLORE_PARAMS_YAML_PATH = "/home/enes/Desktop/ene_ws/src/maze_pkg/config/explorer.yaml"
 
 # Output params
 GRAPHICS_SAVE_PATH = "/home/enes/Desktop/out"
@@ -56,7 +57,7 @@ class MetricCalculatorNode(Node):
     def save_outputs_serv_callback(self, request, response):
         try:
             self.get_logger().info("Saving graphics ...")
-            
+            print(self.results)
             # Başarılı cevap
             response.success = True
             
@@ -70,7 +71,7 @@ class MetricCalculatorNode(Node):
                     yaml.safe_dump(self.observation.params,f)
                 response.message = f"Results (time, distance, exploration): {self.results[:10]} Graphics saved successfully to {GRAPHICS_SAVE_PATH}"
             else:
-                response.message = f"Cant reached to results."
+                response.message = f" Cant reached to results."
                 
             
         except Exception as e:

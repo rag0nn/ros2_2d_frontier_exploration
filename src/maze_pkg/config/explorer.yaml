@@ -1,0 +1,15 @@
+
+frontier_explorer:
+  merge_distance:  0.03 # Birden fazla frontier birbirine bu mesafeden yakınsa merge edilir (metre)
+  min_area_threshold: 0.3 #M inimum frontier alanı (m^2). Bu eşikten küçükler atılır
+  
+controller:
+  navigation:
+    decision_type: "periodic" # [periodic, on_complete] periodic -> decision_periot kadar saniyede yeni bir hedef oluşturulur. on_complete -> hedefe ulaşıldığında yeni bir hedef oluşturulur
+    decision_periot: 10.0 # Her x saniyede bir yeni frontier hedefi oluşturulur
+  
+  frontier_selection:
+    path_type: "euclid" # [a*, euclid] frontierlere olan uzaklığın ölçüm türü
+    distance: 0.5 # Seçerkenki uzaklık ağırlık faktörü
+    size: 0.2 # Seçerkenki büyüklük ağırlık faktörü
+    use_size_wieght: True
