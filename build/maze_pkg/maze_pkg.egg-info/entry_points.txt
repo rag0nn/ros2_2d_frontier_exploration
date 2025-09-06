@@ -5,5 +5,6 @@ metric_calculator = maze_pkg.metric_calculator:main
 nav_pose_goal = maze_pkg.nav_pose_goal:main
 nav_pose_initial = maze_pkg.nav_pose_initial_pub:main
 nav_pose_path_compute = maze_pkg.nav_pose_path_compute:main
+twist_bridge_cmd_vel_stamped = maze_pkg.twist_bridge_cmd_vel_stamped:main
 wall_fallower1 = maze_pkg.wall_fallow1:main
 wall_fallower2 = maze_pkg.wall_fallow2:main

@@ -1,7 +1,6 @@
-from typing import Tuple, List, Dict
+from typing import Tuple, List
 from .frontiers import Frontier
 from .navigation import NavClient, NavPathPlanner
-import rclpy
 import logging
 import yaml
 from ament_index_python.packages import get_package_share_directory
@@ -9,7 +8,6 @@ import os
 
 import math
 import numpy as np
-import threading, time
 
 def load_config():
     config_path = os.path.join(

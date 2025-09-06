@@ -14,7 +14,6 @@ class NavClient(Node):
         super().__init__('nav_client')
         self._ac = ActionClient(self, NavigateToPose, 'navigate_to_pose')
 
-
     def send_goal_async(self, x, y, oriantation):
         self._done = False  
         self._ac.wait_for_server()

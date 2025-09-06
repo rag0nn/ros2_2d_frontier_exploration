@@ -10,8 +10,13 @@ setup(
     data_files=[
         ('share/ament_index/resource_index/packages',['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
-        ('share/' + package_name + '/launch', ['launch/tb3_maze_world.launch.py', 'launch/maze_world.launch.py']),
-        (f'share/{package_name}/config', glob('config/*.yaml'))
+        ('share/' + package_name + '/launch', [
+            'launch/tb3_maze_world.launch.py', 
+            'launch/maze_world.launch.py',
+            'launch/nav2.launch.py',
+            'launch/spawn_tb3.launch.py'
+            ]),
+        (f'share/{package_name}/config', glob('config/*.yaml')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -30,6 +35,7 @@ setup(
             "nav_pose_path_compute = maze_pkg.nav_pose_path_compute:main",
             "metric_calculator = maze_pkg.metric_calculator:main",
             "explorer2 = maze_pkg.explorer2:main",
+            "twist_bridge_cmd_vel_stamped = maze_pkg.twist_bridge_cmd_vel_stamped:main"
             ]
     },
 )

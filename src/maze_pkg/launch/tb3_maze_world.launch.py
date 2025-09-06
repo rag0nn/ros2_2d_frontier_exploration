@@ -33,7 +33,8 @@ def generate_launch_description():
 
     ros_gz_sim_dir = get_package_share_directory('ros_gz_sim')
     turtlebot3_gazebo_dir = get_package_share_directory('turtlebot3_gazebo')
-    spawn_tb3_path = os.path.join(turtlebot3_gazebo_dir, 'launch', 'spawn_turtlebot3.launch.py')
+    maze_dir = get_package_share_directory('maze_pkg')
+    spawn_tb3_path = os.path.join(maze_dir, 'launch', 'spawn_tb3.launch.py')
 
     # Maze world
     start_maze_world = IncludeLaunchDescription(
