@@ -11,7 +11,7 @@ def generate_launch_description():
     rviz_launch_file = os.path.join(bringup_dir, 'rviz_launch.py')
 
     # SLAM Toolbox launch
-    slam_toolbox_launch_file = '/opt/ros/jazzy/share/slam_toolbox/launch/online_async_launch.py'
+    slam_toolbox_launch_file = '/opt/ros/jazzy/share/slam_toolbox/launch/online_sync_launch.py'
 
     return LaunchDescription([
 

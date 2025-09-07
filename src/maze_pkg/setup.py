@@ -14,9 +14,11 @@ setup(
             'launch/tb3_maze_world.launch.py', 
             'launch/maze_world.launch.py',
             'launch/nav2.launch.py',
-            'launch/spawn_tb3.launch.py'
+            'launch/spawn_tb3.launch.py',
+            'launch/nav2_tb3_simulation_orig_update.launch.py',
             ]),
         (f'share/{package_name}/config', glob('config/*.yaml')),
+        (f'share/{package_name}/config', glob('config/*.rviz')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
