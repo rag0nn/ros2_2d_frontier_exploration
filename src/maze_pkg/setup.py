@@ -30,15 +30,15 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            "wall_fallower1 = maze_pkg.wall_fallow1:main",
-            "wall_fallower2 = maze_pkg.wall_fallow2:main",
+            "wall_fallower = maze_pkg.wall_fallower:main",
             "cartographer = maze_pkg.cartographer:main",
             "nav_pose_goal = maze_pkg.nav_pose_goal:main",
             "nav_pose_initial = maze_pkg.nav_pose_initial_pub:main",
             "nav_pose_path_compute = maze_pkg.nav_pose_path_compute:main",
             "metric_calculator = maze_pkg.metric_calculator:main",
-            "explorer2 = maze_pkg.explorer2:main",
-            "twist_bridge_cmd_vel_stamped = maze_pkg.twist_bridge_cmd_vel_stamped:main"
+            "explorer = maze_pkg.explorer:main",
+            "twist_bridge_cmd_vel_stamped = maze_pkg.twist_bridge_cmd_vel_stamped:main",
+            "multi_explorer = maze_pkg.multi_explorer:main",
             ]
     },
 )

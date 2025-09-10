@@ -10,9 +10,9 @@ import math
 import rclpy
 
 class NavClient(Node):
-    def __init__(self):
+    def __init__(self,namespace= ""):
         super().__init__('nav_client')
-        self._ac = ActionClient(self, NavigateToPose, 'navigate_to_pose')
+        self._ac = ActionClient(self, NavigateToPose, f'{namespace}/navigate_to_pose')
 
     def send_goal_async(self, x, y, oriantation):
         self._done = False  
@@ -112,9 +112,10 @@ class NavClient(Node):
             return None
 
 class NavPathPlanner(Node):
-    def __init__(self):
+    def __init__(self,namespace=""):
         super().__init__('path_planner')
-        self._ac = ActionClient(self, ComputePathToPose, 'compute_path_to_pose')
+        self._ac = ActionClient(self, ComputePathToPose,f'{namespace}/compute_path_to_pose')
+        # self._ac = ActionClient(self, ComputePathToPose,'/compute_path_to_pose')
         self.get_logger().info("Waiting for ComputePathToPose action server...")
         self._ac.wait_for_server()
         self.get_logger().info("Action server available.")

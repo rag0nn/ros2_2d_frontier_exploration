@@ -172,10 +172,22 @@ class WallFollower(Node):
     def __init__(self):
         super().__init__('wall_follower')
         self.controller = Controller()
-
+        
+        self.declare_parameter("scan","scan")
+        self.declare_parameter("namespace","")
+        self.declare_parameter("cmd_vel","cmd_vel")
+        
+        scan_topic = self.get_parameter("scan").get_parameter_value().string_value
+        cmd_vel_topic = self.get_parameter("cmd_vel").get_parameter_value().string_value
+        ns = self.get_parameter("namespace").get_parameter_value().string_value
+        
+        if ns:
+            scan_topic = f"{ns}/{scan_topic}"
+            cmd_vel_topic = f"{ns}/{cmd_vel_topic}"
+        
         self.scan_sub = self.create_subscription(
-            LaserScan, '/scan', self.scan_callback, 10)
-        self.cmd_pub  = self.create_publisher(TwistStamped, '/cmd_vel', 10)
+            LaserScan, scan_topic, self.scan_callback, 10)
+        self.cmd_pub  = self.create_publisher(TwistStamped, cmd_vel_topic, 10)
 
 
     def scan_callback(self, scan: LaserScan):

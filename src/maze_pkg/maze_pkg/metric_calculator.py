@@ -15,8 +15,6 @@ from ._metric_calculations_helper import ObservationParamsAndCalculations, Occup
 
 # Node params
 NAME = "metric_calculator"
-SUB_TOPICS = ["/odom","/clock","/map"]
-SERVICE_TOPICS = ["save_metrics"]
 
 # input params
 MAP_GT_PNG_PATH = "/home/enes/Desktop/basics/world_generation/images/maze9.png"
@@ -32,25 +30,51 @@ class MetricCalculatorNode(Node):
     def __init__(self):
         super().__init__(NAME)
         
+        # params
+        self.declare_parameter("odom","odom")
+        self.declare_parameter("clock","clock")
+        self.declare_parameter("map","map")
+        self.declare_parameter("save_metrics","save_metrics")
+        self.declare_parameter("gt_map_path",MAP_GT_PNG_PATH)
+        self.declare_parameter("pix2meter_scale",str(PIX2METER_SCALE))
+        self.declare_parameter("explorer_params_path",EXPLORE_PARAMS_YAML_PATH)
+        self.declare_parameter("save_path",GRAPHICS_SAVE_PATH)
+        self.declare_parameter("namespace","")
+        
+        odom_topic = self.get_parameter("odom").get_parameter_value().string_value
+        clock_topic = self.get_parameter("clock").get_parameter_value().string_value
+        map_topic = self.get_parameter("map").get_parameter_value().string_value
+        save_metrics_topic = self.get_parameter("save_metrics").get_parameter_value().string_value
+        self.gt_map_path = self.get_parameter("gt_map_path").get_parameter_value().string_value
+        self.pix2meterscale = float(self.get_parameter("pix2meter_scale").get_parameter_value().string_value)
+        self.explerer_params_path = self.get_parameter("explorer_params_path").get_parameter_value().string_value
+        self.save_path = self.get_parameter("save_path").get_parameter_value().string_value
+        ns = self.get_parameter("namespace").get_parameter_value().string_value
+        
+        if ns:
+            save_metrics_topic = f"{ns}/{save_metrics_topic}"
+            odom_topic = f"{ns}/{odom_topic}"
+            map_topic = f"{ns}/{map_topic}"
+            
         # initializations
         self.observation = ObservationParamsAndCalculations(
-            MAP_GT_PNG_PATH,
-            PIX2METER_SCALE,
-            EXPLORE_PARAMS_YAML_PATH
+            self.gt_map_path,
+            self.pix2meterscale,
+            self.explerer_params_path
         )
         self.total_distance_calculator = TotalDistanceHelper()
         self.last_odom = None
         self.results = [] # time, distance, exploration
         
         # Subs
-        self.odom_sub = self.create_subscription(Odometry, SUB_TOPICS[0], self.odom_callback, 10)
-        self.clock_sub = self.create_subscription(Clock, SUB_TOPICS[1], self.clock_callback, 10)
-        self.map_sub = self.create_subscription(OccupancyGrid,SUB_TOPICS[2], self.map_callback, 10)
+        self.odom_sub = self.create_subscription(Odometry, odom_topic, self.odom_callback, 10)
+        self.clock_sub = self.create_subscription(Clock, clock_topic, self.clock_callback, 10)
+        self.map_sub = self.create_subscription(OccupancyGrid,map_topic, self.map_callback, 10)
 
         # save service
         self.srv = self.create_service(
             Trigger,
-            SERVICE_TOPICS[0],  # Servis adı
+            save_metrics_topic,  # Servis adı
             self.save_outputs_serv_callback   # Callback fonksiyon
         )
 
@@ -62,14 +86,14 @@ class MetricCalculatorNode(Node):
             response.success = True
             
             if self.results:
-                graphics = GraphicHelper(self.results, self.observation.gt_map_area,GRAPHICS_SAVE_PATH)
+                graphics = GraphicHelper(self.results, self.observation.gt_map_area,self.save_path)
                 graphics.plot_distance_exploration()
                 graphics.plot_time_exploration()
                 graphics.plot_time_gt_percentage_exploration()
                 
-                with open(f"{GRAPHICS_SAVE_PATH}/conf.yaml","w") as f:
+                with open(f"{self.save_path}/conf.yaml","w") as f:
                     yaml.safe_dump(self.observation.params,f)
-                response.message = f"Results (time, distance, exploration): {self.results[:10]} Graphics saved successfully to {GRAPHICS_SAVE_PATH}"
+                response.message = f"Results (time, distance, exploration): {self.results[:10]} Graphics saved successfully to {self.save_path}"
             else:
                 response.message = f" Cant reached to results."
                 

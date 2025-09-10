@@ -20,9 +20,9 @@ def load_config():
     
 class Controller:
     
-    def __init__(self):
-        self.navigator = NavClient()
-        self.path_planner = NavPathPlanner()
+    def __init__(self,namespace=""):
+        self.navigator = NavClient(namespace=namespace)
+        self.path_planner = NavPathPlanner(namespace=namespace)
         self.config = load_config()
 
     def _calculate_distance(self, robot_coordinate, frontiers: List[Frontier]) -> List:

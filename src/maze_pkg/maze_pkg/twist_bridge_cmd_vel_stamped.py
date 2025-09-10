@@ -5,8 +5,13 @@ from geometry_msgs.msg import Twist, TwistStamped
 class TwistBridge(Node):
     def __init__(self):
         super().__init__('twist_bridge')
-        topic1 = '/cmd_vel'
-        topic2 = '/cmd_vel_stamped'
+        self.declare_parameter("topic1","cmd_vel")
+        self.declare_parameter("topic2","cmd_vel_stamped")
+    
+        
+        topic1 = self.get_parameter("topic1").get_parameter_value().string_value
+        topic2 = self.get_parameter("topic2").get_parameter_value().string_value
+        
         self.sub = self.create_subscription(Twist, topic1, self.callback, 10)
         self.pub = self.create_publisher(TwistStamped, topic2, 10)
         self.get_logger().info("Bridge started")

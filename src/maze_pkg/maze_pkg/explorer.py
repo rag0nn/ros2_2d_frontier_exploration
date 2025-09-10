@@ -11,9 +11,6 @@ import os
 
 
 NAME = 'explorer_node'
-PUB_TOPICS = {"markers" : "marker_array"}
-SUB_TOPICS = {"map" : "map",
-              "odom" : "odom"}
 
 def load_config():
     config_path = os.path.join(
@@ -27,9 +24,26 @@ def load_config():
 class ExplorerNode(Node):
     def __init__(self):
         super().__init__(NAME)
+
+        # params
+        self.declare_parameter("namespace","")
+        self.declare_parameter("map","map")
+        self.declare_parameter("odom","odom")
+        self.declare_parameter("markers","marker_array")
+        
+        ns = self.get_parameter("namespace").get_parameter_value().string_value
+        map_topic = self.get_parameter("map").get_parameter_value().string_value
+        odom_topic = self.get_parameter("odom").get_parameter_value().string_value
+        marker_topic = self.get_parameter("markers").get_parameter_value().string_value
+
+        if ns:
+            map_topic = f"/{ns}/{map_topic}"
+            odom_topic = f"/{ns}/{odom_topic}"
+            marker_topic = f"/{ns}/{marker_topic}"
+        
         
         self.config = load_config()
-        self.controller = Controller()
+        self.controller = Controller(namespace=ns)
         self.frontier_explorer = FrontierExplorer(
             merge_distance=self.config["frontier_explorer"]["merge_distance"],
             min_area_threshold=self.config["frontier_explorer"]["min_area_threshold"]
@@ -37,19 +51,19 @@ class ExplorerNode(Node):
         
         self.sub_map = self.create_subscription(
             OccupancyGrid,    
-            SUB_TOPICS["map"],            
+            map_topic,            
             self._listener_map_callback, 
             10                      
         )
         self.sub_odom = self.create_subscription(
             Odometry,    
-            SUB_TOPICS["odom"],            
+            odom_topic,            
             self._listener_odom_callback, 
             10                      
         )
         self.pub_frontier_markers = self.create_publisher(
             MarkerArray,
-            PUB_TOPICS["markers"],
+            marker_topic,
             10
         )
         

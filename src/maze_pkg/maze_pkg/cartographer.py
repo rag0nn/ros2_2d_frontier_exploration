@@ -87,10 +87,21 @@ class Cartographer(Node):
         super().__init__('cartographer')
         self.coor_convertion = Polar2Cartesian()
         self.monitor = Monitor()
-
+        
+        self.declare_parameter("namespace","")
+        self.declare_parameter("odom","odom")
+        self.declare_parameter("scan","scan")
+        
+        ns = self.get_parameter("namespace").get_parameter_value().string_value
+        odom_topic = self.get_parameter("odom").get_parameter_value().string_value
+        scan_topic = self.get_parameter("scan").get_parameter_value().string_value
+        if ns:
+            scan_topic = f"{ns}/{scan_topic}"
+            odom_topic = f"{ns}/{odom_topic}"
+            
         # MessageFilter abonelikleri
-        self.odom_sub = message_filters.Subscriber(self, Odometry, '/odom')
-        self.scan_sub = message_filters.Subscriber(self, LaserScan, '/scan')
+        self.odom_sub = message_filters.Subscriber(self, Odometry, odom_topic)
+        self.scan_sub = message_filters.Subscriber(self, LaserScan, scan_topic)
 
         # Yaklaşık zaman eşleştirici
         self.ts = message_filters.ApproximateTimeSynchronizer(
