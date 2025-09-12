@@ -15,7 +15,8 @@ def launch_metric_nodes(context, *args, **kwargs):
                 package="maze_pkg",
                 executable="metric_calculator",
                 namespace=ns,
-                name="explorer"
+                name="explorer",
+                parameters=[{"save_path":"/home/enes/Desktop/out1"}]
             )
         )
     return nodes

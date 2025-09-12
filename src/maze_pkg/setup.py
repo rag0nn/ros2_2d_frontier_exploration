@@ -11,12 +11,14 @@ setup(
         ('share/ament_index/resource_index/packages',['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
         ('share/' + package_name + '/launch', [
-            'launch/tb3_maze_world.launch.py', 
-            'launch/maze_world.launch.py',
+            'launch/maze_world_with_tb3.launch.py', 
+            'launch/maze_world.launch.py', 
             'launch/nav2.launch.py',
             'launch/spawn_tb3.launch.py',
-            'launch/nav2_tb3_simulation_orig_update.launch.py',
-            'launch/multi_tb3_nav_sim_orig_update.launch.py',
+            'launch/nav2_tb3_simulation.launch.py',
+            'launch/multi_nav2_tb3_simulation.launch.py',
+            'launch/multi_explorer.launch.py',
+            'launch/multi_metrics.launch.py'
             ]),
         (f'share/{package_name}/config', glob('config/*.yaml')),
         (f'share/{package_name}/config', glob('config/*.rviz')),

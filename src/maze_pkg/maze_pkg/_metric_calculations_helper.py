@@ -1,5 +1,6 @@
 import yaml
 import cv2
+import os
 
 import matplotlib.pyplot as plt
 from nav_msgs.msg import Odometry,OccupancyGrid
@@ -107,6 +108,8 @@ class GraphicHelper:
         self.explorations = list(self.explorations_cumulated[i]-self.explorations_cumulated[i-1] if i != 0 else 0 for i in range(len(self.explorations_cumulated)))
         self.gt_area = gt_area
         self.save_path = save_path
+        if not os.path.exists(self.save_path):
+            os.makedirs(self.save_path, exist_ok=True)
         
     def plot_time_exploration(self):
         """Zaman / Keşif alanı grafiği"""

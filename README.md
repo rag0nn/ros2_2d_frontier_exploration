@@ -1,75 +1,90 @@
 
-# maze_package Projesi
+# maze_pkg Projesi
 
-Bu proje TurtleBot3 (TB3) robotu için özel labirent dünyalarında simülasyon çalıştırmayı ve robotun labirentte gezinmesini sağlamayı amaçlar. Proje ROS 2 ve Gazebo tabanlıdır. Haritalama gibi diğer node'ları da içerir.
+Bu proje, TurtleBot3 robotunun özel labirent dünyalarında simülasyonunu ve otonom gezinmesini sağlamak için geliştirilmiş bir ROS 2 paketidir. Proje, robotun haritalama, keşif, yol planlama ve çeşitli kontrol algoritmalarını içeren çok sayıda ROS2 node ve launch dosyası barındırır. Gazebo ile simülasyon desteği ve harita üretimi de mevcuttur.
 
-## Klasör Yapısı
+## Genel Özellikler
 
-- `src/maze_pkg/` : Ana ROS paketi ve kaynak kodlar
-- `config/` : Konfigürasyon dosyaları (ör: tb3_maze_world.yaml)
-- `build/`, `install/`, `log/` : ROS2 Derleme, kurulum ve log klasörleri
+- TurtleBot3 için labirent tabanlı simülasyon ortamı
+- Otonom keşif ve haritalama algoritmaları
+- Lidar verisi ile harita oluşturma
+- Farklı kontrol ve navigasyon stratejileri
+- Çoklu robot desteği ve performans metrikleri
+- Kolayca özelleştirilebilir konfigürasyon dosyaları
+
+## ROS2 Node'ları ve Görevleri
+
+Aşağıda, pakette bulunan başlıca node'lar ve işlevleri listelenmiştir:
+
+- **cartographer.py**: Lidar verisiyle harita oluşturur.
+- **explorer.py**: Otonom keşif algoritmasını uygular, robotun bilinmeyen alanları gezmesini sağlar.
+- **multi_explorer.py**: Çoklu robotlarla koordineli keşif yapar.
+- **metric_calculator.py**: Keşif ve navigasyon performans metriklerini hesaplar.
+- **nav_pose_goal.py**: Robotun hedef pozisyonuna gitmesini sağlar.
+- **nav_pose_initial_pub.py**: Başlangıç pozisyonunu yayınlar.
+- **nav_pose_path_compute.py**: Yol planlama ve yolun yayınlanmasını sağlar.
+- **twist_bridge_cmd_vel_stamped.py**: Hız komutlarını uygun formata dönüştürür.
+- **wall_fallower.py**: Duvar takip algoritması ile robotun haritada gezinmesini sağlar.
+
+### Yardımcı Node'lar (explorer_tools/)
+
+Bu algoritmalar explorer ve multi_explorer node'larının bazı işlevlerini yerine getiren alt modüllerdir.
+
+- **controller2.py**: Alternatif kontrol algoritması.
+- **frontiers.py**: Keşif için frontier (sınır) noktalarını belirler.
+- **multi_controller.py**: Çoklu robot kontrolü.
+- **navigation.py**: Navigasyon yardımcı fonksiyonları.
+
+## Launch Dosyaları ve Görevleri
+
+Her bir launch dosyasının işlevi aşağıda özetlenmiştir:
+
+- **maze_world_with_tb3.py**: Labirent dünyasında TurtleBot3 ile simülasyonu başlatır.
+- **maze_world.launch.py**: Sadece labirent dünyasını başlatır (robotsuz).
+- **multi_explorer.launch.py**: Çoklu robotla keşif simülasyonunu başlatır.
+- **multi_metrics.launch.py**: Çoklu robotla metrik toplama simülasyonunu başlatır.
+- **multi_nav2_tb3_simulation.launch.py**: Çoklu TurtleBot3 ile Nav2 tabanlı simülasyonu başlatır.
+- **nav2_tb3_simulation.launch.py**: Tek TurtleBot3 ile Nav2 tabanlı simülasyonu başlatır.
+- **nav2.launch.py**: Nav2 navigasyon stack'ini başlatır.
+- **spawn_tb3.launch.py**: TurtleBot3 robotunu simülasyon ortamına ekler.
 
 ## Kurulum
 
-### 1. Bağımlılıklar
-- ROS 2 (Önerilen: Foxy veya üstü)
-- Gazebo
-- Python 3
-- Gerekli Python paketleri: `numpy`, `opencv-python`
+1. Gerekli bağımlılıkları yükleyin:
+	 ```bash
+	 pip install numpy opencv-python
+	 ```
+2. Workspace'i derleyin:
+	 ```bash
+	 cd ~/Desktop/ene_ws
+	 source /opt/ros/jazzy/setup.bash
+	 colcon build
+	 source install/setup.bash
+	 ```
 
-Python paketlerini yüklemek için:
-```bash
-pip install numpy opencv-python
-```
+## Kullanım
 
-### 2. Workspace Kurulumu
-```bash
-cd ~/Desktop/ene_ws
-source /opt/ros/jazzy/setup.bash
-colcon build
-source install/setup.bash
-```
-
-## Labirent Haritası Üretimi
-Bu proje doğrudan world_genration reposu ile entegre olarak çalıştırılabilir.
-
-### Örnek Kullanım
-```bash
-
-Turtlebot3 modelini tanımlayın.
-export TURTLEBOT3_MODEL=burger 
-
-BU ROS2 komutuyla dünyayı başlatın. Tb3 haritanın config dosyasında tanımlanan x,y kombinasyonlarının birinde rastgele olarak spawn edilecektir.
-ros2 launch maze_pkg tb3_maze_world.launch.py
-```
-
-### Sadece Haritayı Görüntülemek
-```bash
-ros2 launch maze_pkg maze_world.launch.py
-```
-
-## Robotu Kontrol Etme
-Robotun sol taraftaki ve ön taraftaki duvarları hesaba katarak haritayı dolaşmasını sağlamak.
-```bash
-ros2 run maze_pkg wall_fallower1
-```
-
-## Lidar Kullanarak Haritalama Yapmak
-Robotun içerisindeki Lidar sensörünün gördüğü noktaların haritasını çıkartmak.
-```bash
-ros2 run maze_pkg cartographer
-```
+- TurtleBot3 modelini tanımlayın:
+	```bash
+	export TURTLEBOT3_MODEL=burger
+	```
+- Simülasyonu başlatmak için:
+	```bash
+	ros2 launch maze_pkg maze_world_with_tb3.py
+	```
+- Sadece haritayı başlatmak için:
+	```bash
+	ros2 launch maze_pkg maze_world.launch.py
+	```
+- Duvar takip algoritması ile robotu kontrol etmek için:
+	```bash
+	ros2 run maze_pkg wall_fallower
+	```
+- Lidar ile haritalama yapmak için:
+	```bash
+	ros2 run maze_pkg cartographer
+	```
 
 ## Konfigürasyon
-Harita parametreleri farklı launch şekiilerine göre `config/tb3_maze_world.yaml` ve `config/maze_world.yaml` dosyalarında ayarlanmalıdır.
 
-## Diğer Yardımcı Node'lar
-
-- `lidar_odom_listener.py` : Yayınlanan LıdarScan sınıfını bir kereliğine dinlerek bir .txt dosyasına kaydetmeye yarar.
-```bash
-ros2 run maze_pkg scan_listener
-```
-- `tf_baselink_listener.py` : Yayınlanan odom'dan base_link'e olan TF dönüşümlerini dinleyen node'dur.
-```bash
-ros2 run maze_pkg tf_base_link_listener`
-```
+Harita ve robot parametreleri `config/` klasöründeki YAML dosyalarından ayarlanabilir.
