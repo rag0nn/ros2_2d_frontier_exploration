@@ -8,13 +8,13 @@ config/rviz2_nav2_config.rviz
 config/tb3_maze_world.yaml
 config/turtlebot3_burger_bridge.yaml
 launch/maze_world.launch.py
+launch/maze_world_with_tb3.launch.py
 launch/multi_explorer.launch.py
 launch/multi_metrics.launch.py
-launch/multi_tb3_nav_sim_orig_update.launch.py
+launch/multi_nav2_tb3_simulation.launch.py
 launch/nav2.launch.py
-launch/nav2_tb3_simulation_orig_update.launch.py
+launch/nav2_tb3_simulation.launch.py
 launch/spawn_tb3.launch.py
-launch/tb3_maze_world.launch.py
 maze_pkg/__init__.py
 maze_pkg/_metric_calculations_helper.py
 maze_pkg/cartographer.py
