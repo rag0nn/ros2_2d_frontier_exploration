@@ -18,9 +18,7 @@ launch/spawn_tb3.launch.py
 maze_pkg/__init__.py
 maze_pkg/_metric_calculations_helper.py
 maze_pkg/cartographer.py
-maze_pkg/explorer.py
 maze_pkg/metric_calculator.py
-maze_pkg/multi_explorer.py
 maze_pkg/nav_pose_goal.py
 maze_pkg/nav_pose_initial_pub.py
 maze_pkg/nav_pose_path_compute.py

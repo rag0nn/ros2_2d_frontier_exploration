@@ -76,6 +76,15 @@ def generate_launch_description():
             'pitch': 0.0,
             'yaw': 0.0,
         },
+        # {
+        #     "name": "robot3",
+        #     'x_pose': 0.5,
+        #     'y_pose': 0.5,
+        #     'z_pose': 0.01,
+        #     'roll': 0.0,
+        #     'pitch': 0.0,
+        #     'yaw': 0.0,
+        # }
     ]
 
     # Simulation settings
@@ -119,6 +128,14 @@ def generate_launch_description():
         description='Full path to the ROS2 parameters file to use for robot2 launched nodes',
     )
 
+    declare_robot3_params_file_cmd = DeclareLaunchArgument(
+        'robot3_params_file',
+        default_value=os.path.join(
+            bringup_dir, 'params', 'nav2_multirobot_params_3.yaml'
+        ),
+        description='Full path to the ROS2 parameters file to use for robot2 launched nodes',
+    )
+    
     declare_autostart_cmd = DeclareLaunchArgument(
         'autostart',
         default_value='True',
@@ -171,7 +188,8 @@ def generate_launch_description():
             name='slam_toolbox',
             namespace=robot['name'],  # namespace ile çakışmayı önlüyoruz
             output='screen',
-            parameters=[os.path.join(bringup_dir, 'params', f'{robot["name"]}_slam_params.yaml')],
+            parameters=[os.path.join(bringup_dir, 'params', f'{robot["name"]}_slam_params.yaml'),
+                {'use_sim_time': True}],
             remappings=[('/tf', 'tf'), ('/tf_static', 'tf_static')],
         )
     
@@ -264,6 +282,7 @@ def generate_launch_description():
     ld.add_action(declare_map_yaml_cmd)
     ld.add_action(declare_robot1_params_file_cmd)
     ld.add_action(declare_robot2_params_file_cmd)
+    # ld.add_action(declare_robot3_params_file_cmd)
     # ld.add_action(gazebo_server)
     ld.add_action(declare_use_rviz_cmd)
     ld.add_action(declare_autostart_cmd)

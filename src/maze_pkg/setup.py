@@ -38,9 +38,8 @@ setup(
             "nav_pose_initial = maze_pkg.nav_pose_initial_pub:main",
             "nav_pose_path_compute = maze_pkg.nav_pose_path_compute:main",
             "metric_calculator = maze_pkg.metric_calculator:main",
-            "explorer = maze_pkg.explorer:main",
+            "explorer = maze_pkg.explorer.explorer:main",
             "twist_bridge_cmd_vel_stamped = maze_pkg.twist_bridge_cmd_vel_stamped:main",
-            "multi_explorer = maze_pkg.multi_explorer:main",
             ]
     },
 )

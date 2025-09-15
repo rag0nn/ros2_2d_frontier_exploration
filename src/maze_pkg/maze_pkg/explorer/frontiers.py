@@ -4,7 +4,7 @@ from collections import deque
 from typing import List, Tuple
 from nav_msgs.msg import OccupancyGrid
 from visualization_msgs.msg import Marker, MarkerArray
-
+import math
 
 Cell = Tuple[int, int]
 
@@ -35,6 +35,32 @@ class Frontier:
         x = ox + (col_mean + 0.5) * self.resolution
         y = oy + (row_mean + 0.5) * self.resolution
         return (x, y)
+    
+    def get_closest_cell(self, coordinate: Tuple[float, float]) -> Tuple[float, float]:
+        p_x, p_y = coordinate
+        ox, oy = self.origin
+        
+        dists = []
+        world_cells = []
+        for row, col in self.cells:
+            abs_x = ox + (col + 0.5) * self.resolution
+            abs_y = oy + (row + 0.5) * self.resolution
+            dist = math.hypot(abs_x - p_x, abs_y - p_y)
+            dists.append(dist)
+            world_cells.append((abs_x, abs_y))
+            
+        idx = np.argmin(dists)
+        
+        closest_x, closest_y = world_cells[idx]
+
+        ce_x, ce_y = self.centroid
+            
+        alpha = 0.5  # closest cell'e daha yakın (4/5 oranında)
+        res_x = (1 - alpha) * ce_x + alpha * closest_x
+        res_y = (1 - alpha) * ce_y + alpha * closest_y
+
+        return (res_x,res_y)
+            
 
     def _compute_backup_cell(self) -> Tuple[float, float]:
         """

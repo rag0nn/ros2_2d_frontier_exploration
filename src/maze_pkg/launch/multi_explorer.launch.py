@@ -16,7 +16,8 @@ def launch_robots(context, *args, **kwargs):
                 package="maze_pkg",
                 executable="explorer",
                 namespace=ns,
-                name="explorer"
+                name="explorer",
+                parameters=[{"namespace":ns}]
             )
         )
     return nodes

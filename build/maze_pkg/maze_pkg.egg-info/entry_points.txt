@@ -1,8 +1,7 @@
 [console_scripts]
 cartographer = maze_pkg.cartographer:main
-explorer = maze_pkg.explorer:main
+explorer = maze_pkg.explorer.explorer:main
 metric_calculator = maze_pkg.metric_calculator:main
-multi_explorer = maze_pkg.multi_explorer:main
 nav_pose_goal = maze_pkg.nav_pose_goal:main
 nav_pose_initial = maze_pkg.nav_pose_initial_pub:main
 nav_pose_path_compute = maze_pkg.nav_pose_path_compute:main
