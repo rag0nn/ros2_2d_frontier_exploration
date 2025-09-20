@@ -18,7 +18,6 @@ Aşağıda, pakette bulunan başlıca node'lar ve işlevleri listelenmiştir:
 
 - **cartographer.py**: Lidar verisiyle harita oluşturur.
 - **explorer.py**: Otonom keşif algoritmasını uygular, robotun bilinmeyen alanları gezmesini sağlar.
-- **multi_explorer.py**: Çoklu robotlarla koordineli keşif yapar.
 - **metric_calculator.py**: Keşif ve navigasyon performans metriklerini hesaplar.
 - **nav_pose_goal.py**: Robotun hedef pozisyonuna gitmesini sağlar.
 - **nav_pose_initial_pub.py**: Başlangıç pozisyonunu yayınlar.
@@ -28,11 +27,9 @@ Aşağıda, pakette bulunan başlıca node'lar ve işlevleri listelenmiştir:
 
 ### Yardımcı Node'lar (explorer_tools/)
 
-Bu algoritmalar explorer ve multi_explorer node'larının bazı işlevlerini yerine getiren alt modüllerdir.
+Bu algoritmalar explorer bazı işlevlerini yerine getiren alt modüllerdir.
 
-- **controller2.py**: Alternatif kontrol algoritması.
 - **frontiers.py**: Keşif için frontier (sınır) noktalarını belirler.
-- **multi_controller.py**: Çoklu robot kontrolü.
 - **navigation.py**: Navigasyon yardımcı fonksiyonları.
 
 ## Launch Dosyaları ve Görevleri
