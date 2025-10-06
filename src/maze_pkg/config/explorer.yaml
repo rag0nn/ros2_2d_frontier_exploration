@@ -9,7 +9,7 @@ controller:
     decision_periot: 15.0 # Her x saniyede bir yeni frontier hedefi oluşturulur
   
   frontier_selection:
-    path_type: "a*" # [a*, euclid] frontierlere olan uzaklığın ölçüm türü
+    path_type: "euclid" # [a*, euclid] frontierlere olan uzaklığın ölçüm türü
     distance: 0.5 # Seçerkenki uzaklık ağırlık faktörü
     size: 0.3 # Seçerkenki büyüklük ağırlık faktörü
     use_size_wieght: True
